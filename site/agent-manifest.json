@@ -1,0 +1,81 @@
+{
+  "profile": "worldwide-agentic-web-mvp/0.3",
+  "version": "1.0.0",
+  "brand": "Lumen Lane Bakery Assistant",
+  "networks": [
+    {
+      "name": "lumen_lane_bakery",
+      "front_man": "bakery_concierge",
+      "hocon": "./lumen_lane_bakery.network.json",
+      "description": "Ask about our pastries, breads, drinks, allergens, opening hours and delivery; fill your cart; place a DEMO order you confirm in the browser; ask our partner about local events.",
+      "tags": ["agentified-website", "bakery", "demo"],
+      "sample_queries": [
+        "Which pastries are vegan?",
+        "Add two butter croissants and a flat white to my cart.",
+        "Place my order for pickup, my name is Sam Lee.",
+        "Are there any events in Riverbend this weekend?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "mode": "byok",
+    "default": "demo",
+    "base_url": "https://api.openai.com/v1",
+    "byok_router": "https://api.openai.com/v1",
+    "recommended_model": "gpt-4o-mini",
+    "tested_models": ["gpt-4o-mini", "gpt-4.1-mini", "gpt-4.1-nano"],
+    "mock": true,
+    "note": "Visitors bring their own key; the site operator pays for no LLM calls. Without a key the site runs a free, clearly-labelled scripted demo mode."
+  },
+  "allowed_peers": ["http://127.0.0.1:8081"],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Only the origins in allowed_peers may be contacted, and only after the visitor agrees each session."
+  },
+  "limits": {
+    "maxDepth": 4,
+    "maxAgentInvocations": 12,
+    "maxModelCalls": 24,
+    "maxRemoteCalls": 2,
+    "maxElapsedMs": 120000,
+    "maxCostUsd": 0.05
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "agentTools": ["get_bakery_info", "add_to_cart", "update_cart", "place_demo_order"],
+    "effects": {
+      "get_bakery_info": "read",
+      "add_to_cart": "write",
+      "update_cart": "write",
+      "place_demo_order": "irreversible"
+    }
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "lumen_lane_bakery",
+    "front_man": "bakery_concierge",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "webmcp": {
+    "supported": "feature-detected",
+    "note": "When the browser exposes navigator.modelContext, the read and cart actions are also offered as WebMCP tools through the same validation and confirmation guards."
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "direct_byok": true,
+    "public_mcp_facade": false,
+    "https_required_in_production": true
+  },
+  "directory": {
+    "title": "Lumen Lane Bakery",
+    "category": "food-and-drink",
+    "locality": "Riverbend (fictional)",
+    "languages": ["en"],
+    "demo": true
+  },
+  "theme": { "primary": "#8a4b14" }
+}

@@ -1,0 +1,27 @@
+{
+  "profile": "worldwide-agentic-web-mvp/0.3",
+  "version": "1.0.0",
+  "brand": "Riverbend Community Events",
+  "networks": [
+    {
+      "name": "riverbend_events",
+      "front_man": "events_guide",
+      "hocon": "./riverbend_events.network.json",
+      "description": "Public information about upcoming community events in Riverbend.",
+      "tags": ["events", "community", "demo"]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://router.riverbend-events.example/v1",
+    "note": "Informational only. A caller site never uses a peer's router (spec §4); this entry exists to demonstrate that."
+  },
+  "allowed_peers": [],
+  "peer_policy": { "mode": "closed", "deny_origins": [] },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "agentTools": ["register_for_event"],
+    "effects": { "register_for_event": "write" }
+  },
+  "deployment": { "mode": "static", "public_mcp_facade": false }
+}

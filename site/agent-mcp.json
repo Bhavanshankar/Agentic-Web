@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "lumen_lane_bakery",
+  "front_man": "bakery_concierge",
+  "available": false,
+  "reason": "This is a static bundle; a public MCP facade requires an application host."
+}

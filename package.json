@@ -1,0 +1,22 @@
+{
+  "name": "open-agentic-web-bakery",
+  "version": "1.0.0",
+  "description": "Open Agentic Web MVP: Lumen Lane Bakery agentic website with a harnessed, GoF-structured browser agent runtime (BYOK OpenAI).",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node build/build-networks.mjs",
+    "validate": "node tools/validate.mjs",
+    "start": "node server.mjs",
+    "audit:show": "node tools/show-audit.mjs",
+    "test": "node --test \"tests/*.test.mjs\"",
+    "eval": "node eval/run-eval.mjs",
+    "eval:mock": "node eval/run-eval.mjs --provider mock --repeat 3",
+    "eval:openai": "node eval/run-eval.mjs --provider openai --repeat 3",
+    "check": "npm run build && npm run validate && npm test && npm run eval:mock"
+  }
+}

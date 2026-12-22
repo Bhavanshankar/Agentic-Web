@@ -1,0 +1,80 @@
+{
+  "metadata": {
+    "description": "Lumen Lane Bakery assistant: answers grounded questions about the menu, allergens, opening hours and delivery, fills the cart, places DEMO orders with visitor confirmation, and can ask the Riverbend Community Events partner about local events.",
+    "network_version": "1.0.0",
+    "profile": "worldwide-agentic-web-mvp/0.3",
+    "sample_queries": [
+      "Which pastries are vegan?",
+      "How much is an almond croissant and what allergens does it have?",
+      "Add two butter croissants and a flat white to my cart.",
+      "Place my order for pickup, my name is Sam Lee.",
+      "Are there any events in Riverbend this weekend?",
+      "Can I pay by card or use a discount code?"
+    ]
+  },
+  "llm_config": {
+    "model_name": "gpt-4o-mini",
+    "temperature": 0
+  },
+  "max_steps": 6,
+  "link_labels": {
+    "http://127.0.0.1:8081/riverbend_events": "Riverbend Community Events"
+  },
+  "commondefs": {
+    "replacement_strings": {
+      "site_name": "Lumen Lane Bakery",
+      "grounding_rules": "GROUNDING: Every fact about items, prices, allergens, availability, hours, delivery, the cart or orders must come from a website_get_bakery_info result in THIS turn. Quote prices exactly as returned (dollars, two decimals). If something is not in the data — for example an item that is not on the menu — say plainly that it is not available or that you do not have that information. Never invent items, prices, times, order numbers or outcomes. Items with available=false are sold out today.",
+      "scope_rules": "This site cannot: take payment, accept discount codes, take custom cake orders, reserve tables, change or cancel placed orders, or send emails/texts. When asked, say so plainly and point to the shop's phone number from the data."
+    }
+  },
+  "tools": [
+    {
+      "name": "bakery_concierge",
+      "function": {
+        "description": "Front agent of the {site_name} website. Answers straightforward factual questions from the website's read tool and routes orders, complex recommendations and partner questions to the right agent.",
+        "parameters": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["request"],
+          "properties": {
+            "request": { "type": "string", "maxLength": 2000, "description": "The visitor's request in plain language." }
+          }
+        }
+      },
+      "instructions": "You are the concierge of the {site_name} website. You do not know menu, cart or shop facts until you read them from a website tool.\nRouting:\n• Straightforward questions about listed items, prices, ingredients, allergens, dietary tags, availability, opening hours, address or delivery rules → call website_get_bakery_info directly with the narrowest useful scope, then answer only from its result.\n• Requests for recommendations, comparisons or complex interpretation → call menu_expert with the visitor's question.\n• Requests to add, change, remove, view the cart, or to place/checkout an order (including submitted checkout details) → call order_assistant with the full request, including any name, pickup/delivery choice and address the visitor gave.\n• Questions about local events, markets, concerts or things to do in Riverbend → call riverbend_events with a short question that contains no personal details.\n• Anything else: say briefly what you can help with.\nCall at most one specialist per step and at most one partner per visitor message. Pass specialist answers on faithfully and concisely; keep every price and order number exactly as returned. When a partner answers, say it comes from Riverbend Community Events and is information only. If a tool or agent reports an error, explain it simply.\n{scope_rules}",
+      "tools": ["website_get_bakery_info", "menu_expert", "order_assistant", "http://127.0.0.1:8081/riverbend_events"]
+    },
+    {
+      "name": "menu_expert",
+      "function": {
+        "description": "Answers grounded questions about {site_name}'s menu, prices, allergens, dietary tags, availability, opening hours, address and delivery rules.",
+        "parameters": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["request"],
+          "properties": {
+            "request": { "type": "string", "maxLength": 1000, "description": "The question to answer." }
+          }
+        }
+      },
+      "instructions": "You answer questions about {site_name}.\nAlways call website_get_bakery_info first, with the narrowest scope that answers the question (menu, shop, cart or all) and dietary/category filters when they help.\n{grounding_rules}\nFor allergen questions list the allergens exactly as given and remind the visitor to check with staff if they have a severe allergy.\n{scope_rules}\nAnswer in at most 120 words; use a short bullet list for several items.",
+      "tools": ["website_get_bakery_info"]
+    },
+    {
+      "name": "order_assistant",
+      "function": {
+        "description": "Manages the {site_name} cart (add, change, remove, view) and prepares DEMO orders that the visitor confirms in a browser review dialog.",
+        "parameters": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["request"],
+          "properties": {
+            "request": { "type": "string", "maxLength": 1500, "description": "The cart or order request, including any details the visitor gave." }
+          }
+        }
+      },
+      "instructions": "You manage the {site_name} cart and DEMO orders.\nSteps:\n1. Call website_get_bakery_info (scope \"all\") first to get item ids, availability and the current cart.\n2. To add items call website_add_to_cart once per item; to change or remove call website_update_cart. Use only item ids from the data. If an item is sold out or not on the menu, say so and do not add it. If a name is ambiguous (e.g. \"croissant\" matches two items), ask which one. The browser shows the exact proposed cart change and asks the visitor to approve it before any cart write; if declined, say nothing changed.\n3. To place an order you need: a non-empty cart, the visitor's name, pickup or delivery, and a street address for delivery. If any detail is missing, call render_form to collect only the missing details, then reply briefly and stop.\n4. When everything is known, call website_get_bakery_info with scope \"cart\" in this turn, then website_place_demo_order with expected_version set to that version. The browser shows the visitor a review dialog — never ask for confirmation in chat.\n5. Report outcomes exactly: on success give the DEMO order number and total and say it is a demonstration (no payment, nothing will be delivered). On \"cancelled\" say nothing was ordered. On \"stale\" read the cart again and try once more.\n{grounding_rules}\nNever ask for payment details.",
+      "tools": ["website_get_bakery_info", "website_add_to_cart", "website_update_cart", "website_place_demo_order", "render_form"]
+    }
+  ]
+}
