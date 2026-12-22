@@ -100,4 +100,4 @@ there are no real payments, accounts, durable orders, inventory, delivery or ema
 persisted locally for 90 days (see [docs/AUDIT_LOG.md](docs/AUDIT_LOG.md)).
 There is no public server-side MCP endpoint (a static host cannot provide one — declared in `agent-mcp.json`).
 Cross-site *actions* are not supported (peers give information only). LLM behaviour varies by model; use the eval
-harness to qualify any model before relying on it. See [docs/SECURITY_AND_DATA.md](docs/SECURITY_AND_DATA.md) §7.
+harness to qualify any model before relying on it. See [docs/SECURITY_AND_DATA.md](docs/SECURITY_AND_DATA.md) .
