@@ -1,0 +1,181 @@
+{
+  "generatedAt": "2026-12-24T03:33:21.603Z",
+  "passed": 29,
+  "total": 29,
+  "checks": [
+    {
+      "site": "site",
+      "check": "agent-manifest.json is valid JSON",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "site": "site",
+      "check": "manifest required fields (networks, front_man, hocon, peer policy, actions)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "site": "site",
+      "check": "every manifest agentTools entry is registered by the action module",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "site": "site",
+      "check": "action get_bakery_info: inputSchema is valid JSON Schema",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "site": "site",
+      "check": "action get_bakery_info: effect classified (read)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "site": "site",
+      "check": "action get_bakery_info: manifest effect matches code",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "site": "site",
+      "check": "action add_to_cart: inputSchema is valid JSON Schema",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "site": "site",
+      "check": "action add_to_cart: effect classified (write)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "site": "site",
+      "check": "action add_to_cart: manifest effect matches code",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "site": "site",
+      "check": "action update_cart: inputSchema is valid JSON Schema",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "site": "site",
+      "check": "action update_cart: effect classified (write)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "site": "site",
+      "check": "action update_cart: manifest effect matches code",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "site": "site",
+      "check": "action place_demo_order: inputSchema is valid JSON Schema",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "site": "site",
+      "check": "action place_demo_order: effect classified (irreversible)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "site": "site",
+      "check": "action place_demo_order: consequential action has preview() for review dialog",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "site": "site",
+      "check": "action place_demo_order: manifest effect matches code",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "site": "site",
+      "check": "./lumen_lane_bakery.network.json is valid JSON",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "site": "site",
+      "check": "lumen_lane_bakery: network definition conforms (unique names, descriptions, schemas, instructions, tools, resolved)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "site": "site",
+      "check": "lumen_lane_bakery: front agent \"bakery_concierge\" resolves",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "site": "site",
+      "check": "lumen_lane_bakery: has at least two agents (spec §6)",
+      "ok": true,
+      "detail": "3 agents"
+    },
+    {
+      "site": "site",
+      "check": "bakery_concierge: peer http://127.0.0.1:8081/riverbend_events is permitted by peer policy",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "site": "site",
+      "check": "no credentials, local paths or env substitutions in 92 public files",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "site": "peer",
+      "check": "agent-manifest.json is valid JSON",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "site": "peer",
+      "check": "manifest required fields (networks, front_man, hocon, peer policy, actions)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "site": "peer",
+      "check": "./riverbend_events.network.json is valid JSON",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "site": "peer",
+      "check": "riverbend_events: network definition conforms (unique names, descriptions, schemas, instructions, tools, resolved)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "site": "peer",
+      "check": "riverbend_events: front agent \"events_guide\" resolves",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "site": "peer",
+      "check": "riverbend_events: has at least two agents (spec §6)",
+      "ok": true,
+      "detail": "2 agents"
+    },
+    {
+      "site": "peer",
+      "check": "no credentials, local paths or env substitutions in 6 public files",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

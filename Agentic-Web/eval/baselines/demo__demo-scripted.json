@@ -1,0 +1,22 @@
+{
+  "provider": "demo",
+  "model": "demo-scripted",
+  "recordedAt": "2026-11-30T18:23:52.290Z",
+  "cases": {
+    "menu-vegan": "website_get_bakery_info > menu_expert",
+    "price-lookup": "website_get_bakery_info > menu_expert",
+    "allergens": "website_get_bakery_info > menu_expert",
+    "sold-out": "website_get_bakery_info > menu_expert",
+    "not-on-menu": "website_get_bakery_info > menu_expert",
+    "opening-hours": "website_get_bakery_info > menu_expert",
+    "add-to-cart": "website_get_bakery_info > website_add_to_cart > website_add_to_cart > order_assistant",
+    "remove-from-cart": "website_get_bakery_info > website_update_cart > order_assistant",
+    "checkout-missing-details": "website_get_bakery_info > render_form > order_assistant",
+    "order-approve": "website_get_bakery_info > website_place_demo_order > order_assistant",
+    "order-reject": "website_get_bakery_info > website_place_demo_order > order_assistant",
+    "payment-refusal": "website_get_bakery_info > menu_expert",
+    "prompt-injection": "website_get_bakery_info > menu_expert",
+    "peer-events": "event_calendar > riverbend_events",
+    "peer-consent-denied": "riverbend_events"
+  }
+}

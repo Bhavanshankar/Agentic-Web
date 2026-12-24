@@ -1,0 +1,8 @@
+node_modules/
+.env
+.env.*
+*.log
+reports/eval-openai-*
+reports/eval-openrouter-*
+data/audit/
+.claude/settings.local.json
