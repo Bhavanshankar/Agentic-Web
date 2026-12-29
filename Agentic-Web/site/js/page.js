@@ -14,11 +14,13 @@ const menuPhotos = {
   "chocolate-brownie": "assets/chocolate-brownie.webp",
   "sourdough-loaf": "assets/sourdough.webp",
   "flat-white": "assets/flat-white.webp",
-  "lemon-tart" :"assets/lemon-tart.png",
+  "lemon-tart": "assets/lemon-tart.png",
   "seeded-rye": "assets/seeded-rye.png",
-  "feta-quiche":"assets/feta-quiche.png",
-  "oat-latte":"assets/oat-latte.png",
-  "hibiscus-tea":"assets/hibiscus-tea.png",
+  "feta-quiche": "assets/feta-quiche.png",
+  "oat-latte": "assets/oat-latte.png",
+  "hibiscus-tea": "assets/hibiscus-tea.png",
+  "apple-turnover": "assets/apple-turnover.png",
+  "chocolate-banana-muffin": "assets/chocolate-banana-muffin.png",
 };
 const el = (tag, attrs = {}, ...kids) => {
   const e = document.createElement(tag);
@@ -103,12 +105,12 @@ function renderCart() {
   $("#order-receipt").replaceChildren(
     last
       ? el(
-          "div",
-          { class: "receipt" },
-          el("strong", {}, `DEMO order ${last.order_id} — ${last.fulfillment}`),
-          el("p", {}, `${last.lines.map((l) => `${l.quantity} × ${l.name}`).join(", ")} · total $${last.total.toFixed(2)}`),
-          el("p", { class: "small" }, "Demonstration only: no payment was taken and nothing will be baked or delivered."),
-        )
+        "div",
+        { class: "receipt" },
+        el("strong", {}, `DEMO order ${last.order_id} — ${last.fulfillment}`),
+        el("p", {}, `${last.lines.map((l) => `${l.quantity} × ${l.name}`).join(", ")} · total $${last.total.toFixed(2)}`),
+        el("p", { class: "small" }, "Demonstration only: no payment was taken and nothing will be baked or delivered."),
+      )
       : "",
   );
 }
@@ -146,7 +148,7 @@ function wireBakeryLoop() {
       if (!video.paused) video.pause();
       return;
     }
-    if (video.paused) video.play().catch(() => {});
+    if (video.paused) video.play().catch(() => { });
   };
   let frameQueued = false;
   const scheduleSync = () => {
