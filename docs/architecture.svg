@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 680" font-family="Segoe UI, system-ui, sans-serif" font-size="13">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5a4c3d"/></marker>
+    <style>
+      .box{fill:#fff;stroke:#b49a7c;stroke-width:1.5;rx:10}
+      .h{font-weight:700;font-size:14px;fill:#3b2a1a}
+      .s{font-size:11.5px;fill:#5a4c3d}
+      .ln{stroke:#5a4c3d;stroke-width:1.6;fill:none;marker-end:url(#a)}
+      .dash{stroke-dasharray:6 4}
+    </style>
+  </defs>
+  <rect width="1040" height="680" fill="#fdf7ee"/>
+  <text x="20" y="32" font-size="20" font-weight="700" fill="#5e3008">Open Agentic Web MVP — Lumen Lane Bakery architecture</text>
+
+  <!-- Browser frame -->
+  <rect x="20" y="50" width="700" height="610" rx="14" fill="#f6efe5" stroke="#8a4b14" stroke-width="2"/>
+  <text x="36" y="74" class="h">Visitor's browser — bakery UI + agent runtime (origin :8080)</text>
+
+  <!-- Visitor -->
+  <rect x="40" y="90" width="150" height="56" class="box"/>
+  <text x="56" y="114" class="h">👤 Visitor</text>
+  <text x="56" y="133" class="s">asks, approves, consents</text>
+
+  <!-- Agent panel -->
+  <rect x="230" y="90" width="470" height="56" class="box"/>
+  <text x="246" y="112" class="h">Agent panel (UI · Observer)</text>
+  <text x="246" y="131" class="s">chat · review dialog · consent dialog · BYOK settings · activity &amp; self-test</text>
+  <path d="M190 118 H228" class="ln"/>
+
+  <!-- Runtime -->
+  <rect x="40" y="166" width="660" height="330" rx="12" fill="#fff8ee" stroke="#8a4b14" stroke-width="1.5"/>
+  <text x="56" y="190" class="h">AgenticRuntime (Facade)</text>
+  <path d="M465 146 V164" class="ln"/>
+
+  <rect x="56" y="202" width="200" height="74" class="box"/>
+  <text x="70" y="224" class="h">Loader + Builder</text>
+  <text x="70" y="243" class="s">validate manifest &amp; network</text>
+  <text x="70" y="259" class="s">→ Composite agent tree</text>
+
+  <rect x="270" y="202" width="200" height="74" class="box"/>
+  <text x="284" y="224" class="h">AgentExecutor</text>
+  <text x="284" y="243" class="s">Template-Method loop:</text>
+  <text x="284" y="259" class="s">model → tools → verify → answer</text>
+
+  <rect x="484" y="202" width="200" height="74" class="box"/>
+  <text x="498" y="224" class="h">LLM Provider (Strategy)</text>
+  <text x="498" y="243" class="s">Cache ▸ Cost ▸ Retry ▸ Timeout</text>
+  <text x="498" y="259" class="s">(Decorators, Factory Method)</text>
+  <path d="M470 239 H482" class="ln"/>
+
+  <!-- Harness band -->
+  <rect x="56" y="290" width="628" height="96" rx="10" fill="#eef5fd" stroke="#2d6db5" stroke-width="1.5"/>
+  <text x="70" y="312" class="h" fill="#1f4e79">HARNESS</text>
+  <text x="150" y="312" class="s">Guard chain (Chain of Responsibility behind a Proxy):</text>
+  <text x="70" y="330" class="s">actions: parse ▸ registry ▸ budget ▸ schema ▸ idempotency ▸ stale ▸ CONFIRM ▸ stale ▸ run</text>
+  <text x="70" y="346" class="s">peers: parse ▸ registry ▸ budget ▸ schema ▸ policy ▸ cycle ▸ CONSENT ▸ run</text>
+  <text x="70" y="362" class="s">Output validator: money / ID / claim grounding → repair → sanitize · Input guard</text>
+  <text x="70" y="378" class="s">Budgets: depth · calls · steps · 120 s · $0.05 per message · redacted trace · State machine</text>
+  <path d="M370 276 V288" class="ln"/>
+
+  <!-- Tools -->
+  <rect x="56" y="402" width="150" height="80" class="box"/>
+  <text x="70" y="424" class="h">Local agents</text>
+  <text x="70" y="443" class="s">concierge → menu_expert</text>
+  <text x="70" y="459" class="s">→ order_assistant</text>
+
+  <rect x="222" y="402" width="150" height="80" class="box"/>
+  <text x="236" y="424" class="h">Site actions</text>
+  <text x="236" y="443" class="s">Command + receipt</text>
+  <text x="236" y="459" class="s">read · write · irreversible</text>
+
+  <rect x="388" y="402" width="140" height="80" class="box"/>
+  <text x="402" y="424" class="h">Peer runner</text>
+  <text x="402" y="443" class="s">runs partner agents</text>
+  <text x="402" y="459" class="s">HERE, caller's model</text>
+
+  <rect x="544" y="402" width="140" height="80" class="box"/>
+  <text x="558" y="424" class="h">MCP / WebMCP</text>
+  <text x="558" y="443" class="s">declared, consented,</text>
+  <text x="558" y="459" class="s">no public MCP facade</text>
+  <path d="M131 386 V400 M297 386 V400 M458 386 V400 M614 386 V400" class="ln"/>
+
+  <!-- Website -->
+  <rect x="40" y="516" width="660" height="128" rx="12" fill="#f0f8f1" stroke="#1d6b3a" stroke-width="1.5"/>
+  <text x="56" y="540" class="h" fill="#1d6b3a">Bakery UI + browser display mirror</text>
+  <rect x="56" y="552" width="300" height="78" class="box"/>
+  <text x="70" y="574" class="h">RemoteBakeryClient mirror</text>
+  <text x="70" y="593" class="s">versioned cart/order display state</text>
+  <text x="70" y="609" class="s">writes go through same-origin API</text>
+  <rect x="384" y="552" width="300" height="78" class="box"/>
+  <text x="398" y="574" class="h">Page UI (menu, cart, checkout)</text>
+  <text x="398" y="593" class="s">re-renders after API state updates</text>
+  <text x="398" y="609" class="s">from page controls or agent actions</text>
+  <path d="M297 482 V550" class="ln"/>
+  <path d="M356 591 H382" class="ln"/>
+
+  <!-- External: LLM -->
+  <rect x="760" y="170" width="260" height="110" rx="12" fill="#fff" stroke="#2d6db5" stroke-width="2"/>
+  <text x="776" y="196" class="h">Visitor's LLM router (BYOK)</text>
+  <text x="776" y="217" class="s">OpenAI api.openai.com (default)</text>
+  <text x="776" y="234" class="s">gpt-4o-mini · temperature 0 · seed</text>
+  <text x="776" y="251" class="s">OpenRouter · Otari · LiteLLM</text>
+  <text x="776" y="268" class="s">key sent ONLY here, over HTTPS</text>
+  <path d="M684 239 H758" class="ln"/>
+
+  <!-- External: Peer -->
+  <rect x="760" y="380" width="260" height="128" rx="12" fill="#fff" stroke="#1f4e79" stroke-width="2"/>
+  <text x="776" y="406" class="h">Peer site — origin :8081</text>
+  <text x="776" y="426" class="s">Riverbend Community Events</text>
+  <text x="776" y="443" class="s">agent-manifest.json (CORS)</text>
+  <text x="776" y="460" class="s">riverbend_events.network.json</text>
+  <text x="776" y="477" class="s">gets: no key, no history, no PII</text>
+  <text x="776" y="494" class="s">its router &amp; site actions ignored</text>
+  <path d="M458 482 V506 H735 V444 H758" class="ln dash"/>
+
+  <!-- Backend and persistent audit -->
+  <rect x="760" y="540" width="260" height="120" rx="10" fill="#fff" stroke="#d9cbb8"/>
+  <text x="776" y="563" class="h">Bakery API + audit</text>
+  <text x="776" y="584" class="s">anonymous session · server validation</text>
+  <text x="776" y="601" class="s">one-use proposals · state version checks</text>
+  <text x="776" y="618" class="s">accepted action metadata → JSONL</text>
+  <text x="776" y="635" class="s">90 days · prompts / PII excluded</text>
+  <text x="776" y="652" class="s">local file · single process · not tamper-proof</text>
+  <path d="M320 630 V650 H758" class="ln"/>
+</svg>
