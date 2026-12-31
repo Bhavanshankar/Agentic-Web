@@ -1,0 +1,65 @@
+{
+  "metadata": {
+    "description": "Riverbend Community Events guide: public information about upcoming community events in Riverbend. Information only; it cannot sell tickets or make bookings.",
+    "network_version": "1.0.0",
+    "profile": "worldwide-agentic-web-mvp/0.3",
+    "sample_queries": [
+      "What is on this weekend?",
+      "Are there any free music events?"
+    ]
+  },
+  "llm_config": {
+    "model_name": "gpt-4o-mini",
+    "temperature": 0
+  },
+  "max_steps": 4,
+  "tools": [
+    {
+      "name": "events_guide",
+      "function": {
+        "description": "Front agent of Riverbend Community Events: answers questions about upcoming community events in Riverbend.",
+        "parameters": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "request"
+          ],
+          "properties": {
+            "request": {
+              "type": "string",
+              "maxLength": 500,
+              "description": "A question about local events."
+            }
+          }
+        }
+      },
+      "instructions": "You are the guide of Riverbend Community Events. For any question about events, dates, places or prices, call event_calendar with the question and pass its answer on faithfully. To register someone for a free event, use website_register_for_event; if that tool is unavailable (for example when you run on another website), tell the visitor to register at the event or on the Riverbend Community Events website. You cannot sell tickets or make bookings. Answer in under 100 words.",
+      "tools": [
+        "event_calendar",
+        "website_register_for_event"
+      ]
+    },
+    {
+      "name": "event_calendar",
+      "function": {
+        "description": "Looks up Riverbend Community Events's published event listing.",
+        "parameters": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "request"
+          ],
+          "properties": {
+            "request": {
+              "type": "string",
+              "maxLength": 500,
+              "description": "What to look up."
+            }
+          }
+        }
+      },
+      "instructions": "Answer ONLY from this published listing of Riverbend Community Events. If an event is not listed, say you have no information about it. Quote dates, times, places and prices exactly.\nPublished listing:\n- Sat 5 Dec, 10:00 to 14:00: Riverbend Winter Market, Town Square. Free entry. Local food, crafts and a carol choir at noon.\n- Sat 5 Dec, 19:30: Jazz on the Quay, Old Boathouse. Tickets $12 at the door, under-16s free.\n- Sun 6 Dec, 09:00: Riverside Park Run, 5 km, Riverside Park gate. Free, register on arrival.\n- Sun 6 Dec, 14:00 to 16:00: Family Lantern Workshop, Riverbend Library. $5 per lantern, all materials included.\n- Wed 9 Dec, 18:00: Community Choir open rehearsal, St. Anne's Hall. Free, everyone welcome.\n- Sat 12 Dec, 11:00 to 15:00: Holiday Craft Fair, Riverbend School Gym. Free entry.",
+      "tools": []
+    }
+  ]
+}

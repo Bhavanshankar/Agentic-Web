@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 430" role="img" aria-labelledby="title desc">
+  <title id="title">A bakery breakfast</title>
+  <desc id="desc">A warm illustration of fresh bread, a croissant, and coffee on a table.</desc>
+  <defs>
+    <linearGradient id="table" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#eadcc2"/><stop offset="1" stop-color="#d9c4a0"/></linearGradient>
+    <linearGradient id="loaf" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#d9a65d"/><stop offset="1" stop-color="#a96832"/></linearGradient>
+    <linearGradient id="pastry" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#f4c979"/><stop offset="1" stop-color="#bd7137"/></linearGradient>
+    <filter id="shadow" x="-.3" y="-.3" width="1.6" height="1.7"><feGaussianBlur stdDeviation="9"/></filter>
+  </defs>
+  <ellipse cx="316" cy="353" rx="242" ry="37" fill="#5b4630" opacity=".18" filter="url(#shadow)"/>
+  <path d="M64 300c105-26 351-36 492 6l-9 66c-131 41-354 36-481-6z" fill="url(#table)"/>
+  <path d="M65 301c131 34 365 28 491 4" fill="none" stroke="#c6ad86" stroke-width="4" opacity=".7"/>
+  <!-- sourdough loaf -->
+  <path d="M157 273c-16-34-10-83 17-112 28-30 80-40 119-17 38 22 53 66 43 111-7 30-25 48-50 58l-103-7c-14-7-21-17-26-33z" fill="url(#loaf)" stroke="#955b31" stroke-width="4"/>
+  <path d="M188 179c24-24 55-33 88-27M178 199c27-24 60-32 96-28M176 222c26-22 55-30 89-27" fill="none" stroke="#f6dfae" stroke-width="10" stroke-linecap="round"/>
+  <path d="M190 170c-9 7-17 16-23 28M215 157c-9 7-17 17-23 28M241 151c-9 7-17 16-23 27" fill="none" stroke="#fff0ca" stroke-width="3" opacity=".8"/>
+  <!-- croissant -->
+  <path d="M297 279c-25-24-32-59-18-89 8-17 20-27 35-34-4 31 9 45 27 47 16 2 29-12 30-42 25 19 37 42 35 67-3 37-30 65-67 69-17 2-31-5-42-18z" fill="url(#pastry)" stroke="#a75e2e" stroke-width="4"/>
+  <path d="M286 238c10 12 18 25 24 41M309 207c10 20 18 43 23 70M343 203c6 21 10 45 10 70M371 213c-1 21-5 40-13 58" fill="none" stroke="#ffe0a0" stroke-width="7" stroke-linecap="round"/>
+  <!-- coffee cup -->
+  <ellipse cx="457" cy="268" rx="61" ry="14" fill="#b97843"/>
+  <path d="M411 220h90l-10 76c-2 18-68 18-70 0z" fill="#f8f2e4" stroke="#cfc3ae" stroke-width="4"/>
+  <path d="M501 232c33-5 43 11 32 35-7 15-18 18-34 15" fill="none" stroke="#e7dece" stroke-width="12"/>
+  <ellipse cx="456" cy="221" rx="45" ry="12" fill="#d5c5a8"/>
+  <ellipse cx="456" cy="219" rx="36" ry="8" fill="#6b432a"/>
+  <path d="M443 218c8-6 16-6 24 0-8 6-16 6-24 0z" fill="#dbc092" opacity=".8"/>
+  <!-- linen and small details -->
+  <path d="M84 300c18-21 43-29 72-26l24 76c-29 10-60 4-84-9z" fill="#f3e9d5" opacity=".85"/>
+  <path d="M108 285l33 64M128 278l34 64" stroke="#d3b88e" stroke-width="2" opacity=".7"/>
+  <circle cx="528" cy="324" r="7" fill="#9e4e37"/><circle cx="548" cy="332" r="6" fill="#d29a55"/><path d="M530 307c12-10 24-12 37-5" fill="none" stroke="#74804f" stroke-width="4" stroke-linecap="round"/>
+  <path d="M352 117c15-19 15-36 1-50M378 128c21-22 23-45 7-65" fill="none" stroke="#b9aa92" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+</svg>

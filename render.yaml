@@ -1,0 +1,61 @@
+services:
+  - type: web
+    name: lumen-lane-bakery
+    runtime: node
+    plan: starter
+    buildCommand: npm run build
+    startCommand: node server.mjs
+    healthCheckPath: /api/healthz
+    disk:
+      name: bakery-audit
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: SERVICE_ROLE
+        value: bakery
+      - key: AUDIT_LOG_DIR
+        value: /var/data/audit
+      - key: PEER_ORIGIN
+        fromService:
+          type: web
+          name: riverbend-events
+          envVarKey: RENDER_EXTERNAL_URL
+
+  - type: web
+    name: riverbend-events
+    runtime: static
+    rootDir: peer
+    buildCommand: 'echo Publishing Riverbend peer'
+    staticPublishPath: .
+    headers:
+      - path: /*
+        name: Access-Control-Allow-Origin
+        value: "*"
+      - path: /*
+        name: Access-Control-Allow-Methods
+        value: "GET, HEAD, OPTIONS"
+      - path: /*
+        name: Access-Control-Allow-Headers
+        value: Accept
+      - path: /*
+        name: Content-Security-Policy
+        value: "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: no-referrer
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: Cross-Origin-Opener-Policy
+        value: same-origin
+      - path: /*
+        name: Permissions-Policy
+        value: "camera=(), microphone=(), geolocation=(), payment=()"
